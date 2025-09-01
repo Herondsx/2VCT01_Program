@@ -1,0 +1,105 @@
+﻿<Window x:Class="_2VCT01_Program.SplashScreen"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        mc:Ignorable="d"
+        Width="440" Height="295"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ShowInTaskbar="False"
+        Topmost="True">
+
+    <Window.Resources>
+        <CubicEase x:Key="CubicEaseOut" EasingMode="EaseOut"/>
+    </Window.Resources>
+
+    <Grid>
+        <materialDesign:Card UniformCornerRadius="22"
+                             materialDesign:ElevationAssist.Elevation="Dp3"
+                             Background="#FFFFFF">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Margin="0,10,0,0">
+                    <Image Source="ComauBall.png"
+                           Width="68" Height="68"
+                           Opacity="0"
+                           x:Name="SplashLogo"
+                           Margin="0,20,0,6"/>
+
+                    <TextBlock Text="Comau Tools"
+                               FontSize="38"
+                               FontWeight="Bold"
+                               Foreground="#0046ad"
+                               HorizontalAlignment="Center"
+                               Opacity="0"
+                               x:Name="SplashTitle"
+                               Margin="0,20,0,0"/>
+
+                    <TextBlock Text="Unificação de ferramentas internas"
+                               FontSize="17"
+                               FontWeight="SemiBold"
+                               Foreground="#555"
+                               HorizontalAlignment="Center"
+                               Opacity="0"
+                               x:Name="SplashSubtitle"
+                               Margin="0,31,0,0"/>
+                </StackPanel>
+
+                <TextBlock Text="Comau Digital Manufacturing · 2025"
+                           FontSize="12"
+                           Foreground="#A0A0A0"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Bottom"
+                           Margin="0,0,0,10"
+                           Grid.Row="1"
+                           Opacity="0.87"/>
+            </Grid>
+        </materialDesign:Card>
+    </Grid>
+
+    <Window.Triggers>
+        <EventTrigger RoutedEvent="Window.Loaded">
+            <BeginStoryboard>
+                <Storyboard x:Name="SplashStoryboard" Completed="SplashStoryboard_Completed">
+
+                    <DoubleAnimation Storyboard.TargetName="SplashLogo" Storyboard.TargetProperty="Opacity"
+                                     From="0" To="1" Duration="0:0:0.5" BeginTime="0:0:0.2"
+                                     EasingFunction="{StaticResource CubicEaseOut}"/>
+                    <ThicknessAnimation Storyboard.TargetName="SplashLogo" Storyboard.TargetProperty="Margin"
+                                        From="0,20,0,6" To="0,0,0,6" Duration="0:0:0.5" BeginTime="0:0:0.2"
+                                        EasingFunction="{StaticResource CubicEaseOut}"/>
+
+                    <DoubleAnimation Storyboard.TargetName="SplashTitle" Storyboard.TargetProperty="Opacity"
+                                     From="0" To="1" Duration="0:0:0.5" BeginTime="0:0:0.4"
+                                     EasingFunction="{StaticResource CubicEaseOut}"/>
+                    <ThicknessAnimation Storyboard.TargetName="SplashTitle" Storyboard.TargetProperty="Margin"
+                                        From="0,20,0,0" To="0,0,0,0" Duration="0:0:0.5" BeginTime="0:0:0.4"
+                                        EasingFunction="{StaticResource CubicEaseOut}"/>
+
+                    <DoubleAnimation Storyboard.TargetName="SplashSubtitle" Storyboard.TargetProperty="Opacity"
+                                     From="0" To="1" Duration="0:0:0.5" BeginTime="0:0:0.6"
+                                     EasingFunction="{StaticResource CubicEaseOut}"/>
+                    <ThicknessAnimation Storyboard.TargetName="SplashSubtitle" Storyboard.TargetProperty="Margin"
+                                        From="0,31,0,0" To="0,11,0,0" Duration="0:0:0.5" BeginTime="0:0:0.6"
+                                        EasingFunction="{StaticResource CubicEaseOut}"/>
+
+                    <DoubleAnimation Storyboard.TargetProperty="Opacity"
+                                     To="0" Duration="0:0:0.4" BeginTime="0:0:2.2"
+                                     EasingFunction="{StaticResource CubicEaseOut}"/>
+                </Storyboard>
+            </BeginStoryboard>
+        </EventTrigger>
+    </Window.Triggers>
+</Window>

@@ -1,0 +1,46 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+
+		<TargetFramework>net7.0-windows</TargetFramework>
+
+		<RootNamespace>_2VCT01_Program</RootNamespace>
+		<Nullable>enable</Nullable>
+
+
+		<UseWPF>true</UseWPF>
+
+		<UseWindowsForms>true</UseWindowsForms>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="EPPlus" Version="6.2.4" />
+		<PackageReference Include="HelixToolkit.Wpf" Version="2.27.0" />
+		<PackageReference Include="MaterialDesignThemes" Version="5.2.1" />
+		<PackageReference Include="MathNet.Numerics" Version="5.0.0" />
+		<PackageReference Include="XamlFlair.WPF" Version="1.2.13" />
+	</ItemGroup>
+
+
+	<ItemGroup>
+		<FrameworkReference Include="Microsoft.WindowsDesktop.App.WindowsForms" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Remove="ComauBall.png" />
+		<None Remove="jt_cojt_Logo.png" />
+		<None Remove="PDL_B_Logo.png" />
+		<None Remove="Rebuild_Logo.png" />
+		<None Remove="WeldScanner_Logo.png" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Resource Include="ComauBall.png" />
+		<Resource Include="jt_cojt_Logo.png" />
+		<Resource Include="PDL_B_Logo.png" />
+		<Resource Include="Rebuild_Logo.png" />
+		<Resource Include="WeldScanner_Logo.png" />
+	</ItemGroup>
+
+</Project>
